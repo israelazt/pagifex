@@ -31,7 +31,7 @@ const screenshot = async (send, { y, width, height }) => {
     clip: { x: 0, y, width, height, scale: 1 },
     captureBeyondViewport: false,
   });
-  if (!(await evaluate(send, page.isSamePage))) throw new Error('La página cambió durante la captura');
+  if (!(await evaluate(send, page.isSamePage))) throw new Error(chrome.i18n.getMessage('pageChanged'));
   return data;
 };
 

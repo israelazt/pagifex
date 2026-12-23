@@ -1,0 +1,16 @@
+{
+  "description": { "message": "Guarda la página completa como PNG en Descargas." },
+  "actionTitle": { "message": "Capturar la página completa" },
+  "captureFailed": {
+    "message": "No se pudo capturar: $REASON$",
+    "placeholders": { "reason": { "content": "$1" } }
+  },
+  "commandTimeout": {
+    "message": "$COMMAND$ no respondió a tiempo",
+    "placeholders": { "command": { "content": "$1" } }
+  },
+  "pageChanged": { "message": "La página cambió durante la captura" },
+  "downloadFailed": { "message": "La descarga no terminó" },
+  "rendererJustification": { "message": "Unir las franjas de la captura en un PNG" },
+  "fallbackFilename": { "message": "pagina" }
+}

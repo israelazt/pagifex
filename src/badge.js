@@ -1,4 +1,4 @@
-const DEFAULT_TITLE = 'Capturar la página completa';
+const DEFAULT_TITLE = chrome.i18n.getMessage('actionTitle');
 
 const show = async (text, title = DEFAULT_TITLE) => {
   await chrome.action.setBadgeText({ text });
@@ -6,5 +6,5 @@ const show = async (text, title = DEFAULT_TITLE) => {
 };
 
 export const showProgress = (ratio) => show(`${Math.round(ratio * 100)}%`);
-export const showError = (error) => show('ERR', `No se pudo capturar: ${error.message}`);
+export const showError = (error) => show('ERR', chrome.i18n.getMessage('captureFailed', [error.message]));
 export const clearBadge = () => show('');

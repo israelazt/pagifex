@@ -111,13 +111,16 @@ test('the click flow downloads the PNG and clears the badge', async () => {
       badge: await chrome.action.getBadgeText({}),
       title: await chrome.action.getTitle({}),
       rendererOpen: await chrome.offscreen.hasDocument(),
+      expectedTitle: chrome.i18n.getMessage('actionTitle'),
     };
   });
 
+  assert.ok(outcome.expectedTitle);
   assert.deepEqual(outcome, {
+    expectedTitle: outcome.expectedTitle,
     states: ['complete'],
     badge: '',
-    title: 'Capturar la página completa',
+    title: outcome.expectedTitle,
     rendererOpen: false,
   });
   await page.close();

@@ -14,6 +14,6 @@ test('numbers the parts and strips characters Windows rejects', () => {
   assert.equal(name, '[--1]_2026-01-05_09-08-07-2.png');
 });
 
-test('uses a fixed name when there is no domain', () => {
-  assert.match(buildFilename({ host: '', date, index: 0, total: 1 }), /^pagina_/);
+test('uses the fallback name when there is no domain', () => {
+  assert.match(buildFilename({ host: '', fallback: 'page', date, index: 0, total: 1 }), /^page_/);
 });

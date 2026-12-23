@@ -8,7 +8,7 @@ export const mapSeries = (items, task) =>
 
 export const withTimeout = async (promise, ms, label) => {
   const { promise: expired, reject } = Promise.withResolvers();
-  const timer = setTimeout(() => reject(new Error(`${label} no respondió a tiempo`)), ms);
+  const timer = setTimeout(() => reject(new Error(chrome.i18n.getMessage('commandTimeout', [label]))), ms);
   try {
     return await Promise.race([promise, expired]);
   } finally {
