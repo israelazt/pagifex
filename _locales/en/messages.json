@@ -1,0 +1,16 @@
+{
+  "description": { "message": "Saves the whole page as a PNG in Downloads." },
+  "actionTitle": { "message": "Capture the whole page" },
+  "captureFailed": {
+    "message": "Could not capture: $REASON$",
+    "placeholders": { "reason": { "content": "$1" } }
+  },
+  "commandTimeout": {
+    "message": "$COMMAND$ did not respond in time",
+    "placeholders": { "command": { "content": "$1" } }
+  },
+  "pageChanged": { "message": "The page changed during the capture" },
+  "downloadFailed": { "message": "The download did not finish" },
+  "rendererJustification": { "message": "Join the capture tiles into a PNG" },
+  "fallbackFilename": { "message": "page" }
+}

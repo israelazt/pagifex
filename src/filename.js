@@ -11,7 +11,7 @@ const partSuffix = (index, total) => {
   return `-${index + 1}`;
 };
 
-export const buildFilename = ({ host, date, index, total }) => {
-  const name = host.replaceAll(INVALID_CHARS, '-') || 'pagina';
+export const buildFilename = ({ host, fallback, date, index, total }) => {
+  const name = host.replaceAll(INVALID_CHARS, '-') || fallback;
   return `${name}_${timestamp(date)}${partSuffix(index, total)}.png`;
 };

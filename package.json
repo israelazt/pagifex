@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/tiles.test.js test/filename.test.js",
+    "test": "node --test test/tiles.test.js test/filename.test.js test/locales.test.js",
     "test:e2e": "node --test test/capture.e2e.js"
   },
   "devDependencies": {

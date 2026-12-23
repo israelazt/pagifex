@@ -11,7 +11,7 @@ export const openRenderer = async () => {
   await chrome.offscreen.createDocument({
     url: DOCUMENT_PATH,
     reasons: ['BLOBS'],
-    justification: 'Unir las franjas de la captura en un PNG',
+    justification: chrome.i18n.getMessage('rendererJustification'),
   });
 };
 

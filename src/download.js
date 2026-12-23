@@ -7,7 +7,7 @@ const waitForDownload = async (id) => {
     const [item] = await chrome.downloads.search({ id });
     if (item?.state === 'in_progress') return;
     if (item?.state === 'complete') return resolve();
-    reject(new Error('La descarga no terminó'));
+    reject(new Error(chrome.i18n.getMessage('downloadFailed')));
   };
 
   chrome.downloads.onChanged.addListener(check);
@@ -21,8 +21,9 @@ const waitForDownload = async (id) => {
 
 export const downloadImages = ({ host, urls }) => {
   const date = new Date();
+  const fallback = chrome.i18n.getMessage('fallbackFilename');
   return mapSeries(urls, async (url, index) => {
-    const filename = buildFilename({ host, date, index, total: urls.length });
+    const filename = buildFilename({ host, fallback, date, index, total: urls.length });
     await waitForDownload(await chrome.downloads.download({ url, filename }));
   });
 };
