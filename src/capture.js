@@ -14,7 +14,7 @@ const measure = async (send) => {
   return { width: Math.ceil(cssContentSize.width), height: Math.ceil(cssContentSize.height) };
 };
 
-// Si la página es más ancha que la ventana, se ensancha la vista para que entre entera.
+// If the page is wider than the window, widen the viewport so all of it fits.
 const fitWidth = async (send, viewport, scale) => {
   const size = await measure(send);
   if (size.width <= viewport.width) return size;
@@ -22,7 +22,7 @@ const fitWidth = async (send, viewport, scale) => {
   return measure(send);
 };
 
-// captureBeyondViewport deja sin respuesta a Chrome en páginas muy largas: se desplaza y se captura lo visible.
+// captureBeyondViewport makes Chrome stop responding on very long pages, so scroll and capture what is visible.
 const screenshot = async (send, { y, width, height }) => {
   await evaluate(send, scrollToTile, y);
   await evaluate(send, neutralizeFloating, y > 0);

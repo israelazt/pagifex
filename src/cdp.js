@@ -15,7 +15,7 @@ export const withDebugger = async (tabId, run) => {
   }
 };
 
-// La función viaja como texto a la página: no puede usar nada de fuera de su cuerpo.
+// The function is sent to the page as text, so it cannot use anything outside its own body.
 export const evaluate = async (send, pageFunction, argument) => {
   const { result, exceptionDetails } = await send('Runtime.evaluate', {
     expression: `(${pageFunction})(${JSON.stringify(argument) ?? ''})`,

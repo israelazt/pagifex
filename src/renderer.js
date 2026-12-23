@@ -15,7 +15,7 @@ export const openRenderer = async () => {
   });
 };
 
-// Cerrar el documento también libera las URL de blob que haya creado.
+// Closing the document also releases the blob URLs it created.
 export const closeRenderer = async () => {
   if (!(await chrome.offscreen.hasDocument())) return;
   await chrome.offscreen.closeDocument();

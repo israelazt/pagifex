@@ -34,7 +34,7 @@ export const loadLazyContent = async ({ pauseMs, maxHeight, maxMs }) => {
 };
 
 export const waitForAssets = async (maxMs) => {
-  // Reasignar el atributo obliga a elegir del srcset con la escala nueva y hace que decode() espere.
+  // Reassigning the attribute makes the browser pick from srcset at the new scale, and decode() waits for it.
   document.querySelectorAll('img[srcset], picture img').forEach((image) => {
     const name = ['srcset', 'src'].find((attribute) => image.hasAttribute(attribute));
     if (name) image.setAttribute(name, image.getAttribute(name));

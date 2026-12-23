@@ -1,11 +1,11 @@
-// Estas funciones corren dentro de la página: cada una tiene que bastarse sola.
+// These functions run inside the page, so each one has to be self-contained.
 export const scrollToTile = async (top) => {
   scrollTo({ top, behavior: 'instant' });
   await new Promise((resolve) => setTimeout(resolve, 100));
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 };
 
-// En la primera franja los elementos fijos se ven; en las demás se ocultan para que no se repitan.
+// Fixed elements show in the first tile and are hidden in the rest so they do not repeat.
 export const neutralizeFloating = (hideFixed) => {
   const override = (element, styles) => {
     element.dataset.pagifexStyle ??= element.getAttribute('style') ?? '';

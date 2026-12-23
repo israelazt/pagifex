@@ -5,37 +5,39 @@
 
 # Pagifex
 
-Extensión para Chrome y Edge. Al hacer clic en su icono guarda en Descargas un PNG de la página completa.
+An extension for Chrome and Edge. Click its icon and it saves a PNG of the whole page to Downloads.
 
-## Instalar
+## Install
 
-1. Abre `chrome://extensions` (en Edge, `edge://extensions`).
-2. Activa el modo de desarrollador.
-3. Pulsa "Cargar descomprimida" y elige esta carpeta.
+1. Open `chrome://extensions` (`edge://extensions` in Edge).
+2. Turn on developer mode.
+3. Click "Load unpacked" and choose this folder.
 
-No hace falta compilar nada.
+There is no build step.
 
-## Uso
+## Use
 
-Haz clic en el icono. El porcentaje del icono indica el avance. El archivo se llama `dominio_AAAA-MM-DD_HH-mm-ss.png`.
+Click the icon. The percentage on it shows the progress. The file is named `domain_YYYY-MM-DD_HH-mm-ss.png`.
 
-Mientras captura, el navegador avisa de que la extensión lo está depurando. La extensión no puede quitar ese aviso. Si lo cancelas, no se guarda nada.
+While it captures, the browser warns that the extension is debugging it. The extension cannot remove that warning. If you cancel it, nothing is saved.
 
-Las páginas muy altas se guardan en varios archivos (`-1`, `-2`), sin bajar la resolución. Un artículo muy largo de Wikipedia da diez archivos y tarda cerca de dos minutos.
+Very tall pages are saved as several files (`-1`, `-2`) at full resolution. A very long Wikipedia article produces ten files and takes about two minutes.
 
-## Lo que no captura
+The extension's own tooltips and error messages are in Spanish.
 
-- Paneles con scroll propio, como los de Gmail o Slack. Sale solo lo visible.
-- El contenido oculto dentro de iframes con scroll.
-- PDF, páginas `chrome://` y la Chrome Web Store.
+## What it does not capture
 
-Si una web sirve imágenes en baja resolución, así se verán.
+- Panels with their own scroll, such as the ones in Gmail or Slack. Only the visible part comes out.
+- Content hidden inside scrolling iframes.
+- PDFs, `chrome://` pages and the Chrome Web Store.
 
-## Pruebas
+Images that a site serves in low resolution stay that way.
+
+## Tests
 
 ```sh
 npm install
 npx playwright install chromium
-npm test          # cálculo de franjas y nombres
-npm run test:e2e  # captura real en el Chromium de Playwright
+npm test          # tile math and file names
+npm run test:e2e  # real capture in Playwright's Chromium
 ```

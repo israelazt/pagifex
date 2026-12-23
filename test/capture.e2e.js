@@ -26,7 +26,7 @@ after(async () => {
   fixtures.server.close();
 });
 
-// Corre dentro del service worker: captura la pestaña activa y lee los PNG resultantes.
+// Runs inside the service worker: captures the active tab and reads the resulting PNGs.
 const captureActiveTab = async () => {
   const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
   const { urls } = await globalThis.pagifex.captureTab(tab.id);
@@ -75,7 +75,7 @@ const capture = async (height) => {
   return { page, images };
 };
 
-test('página completa a 2x, sin costuras ni cabeceras repetidas', async () => {
+test('whole page at 2x, with no seams or repeated headers', async () => {
   const { page, images } = await capture(PAGE_HEIGHT);
   const [image] = images;
   const expectedMarks = Array.from({ length: PAGE_HEIGHT / MARK_EVERY }, (_, i) => i * MARK_EVERY * 2);
@@ -92,13 +92,13 @@ test('página completa a 2x, sin costuras ni cabeceras repetidas', async () => {
   await page.close();
 });
 
-test('una página muy alta se divide en partes', async () => {
+test('a very tall page is split into parts', async () => {
   const { page, images } = await capture(20_000);
   assert.deepEqual(images.map((image) => image.height), [32_000, 8000]);
   await page.close();
 });
 
-test('el flujo del clic descarga el PNG y deja el badge limpio', async () => {
+test('the click flow downloads the PNG and clears the badge', async () => {
   const page = await fixtures.context.newPage();
   await page.goto(`http://localhost:${fixtures.server.address().port}/`);
 

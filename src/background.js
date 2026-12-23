@@ -24,5 +24,5 @@ const captureAndSave = async (tabId) => {
 
 chrome.action.onClicked.addListener((tab) => captureAndSave(tab.id));
 
-// Las pruebas no pueden pulsar el icono ni importar módulos en el service worker.
+// Tests cannot click the icon or import modules inside the service worker.
 globalThis.pagifex = { captureTab, captureAndSave };
