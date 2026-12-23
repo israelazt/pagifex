@@ -1,0 +1,12 @@
+{
+  "name": "pagifex",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/tiles.test.js test/filename.test.js",
+    "test:e2e": "node --test test/capture.e2e.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

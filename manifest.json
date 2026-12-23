@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Pagifex",
+  "version": "0.1.0",
+  "description": "Guarda la página completa como PNG en Descargas.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "debugger",
+    "downloads",
+    "offscreen"
+  ],
+  "action": {
+    "default_title": "Capturar la página completa",
+    "default_icon": {
+      "16": "assets/images/icons/pagifex-icon-16.png",
+      "32": "assets/images/icons/pagifex-icon-32.png",
+      "48": "assets/images/icons/pagifex-icon-48.png"
+    }
+  },
+  "icons": {
+    "16": "assets/images/icons/pagifex-icon-16.png",
+    "32": "assets/images/icons/pagifex-icon-32.png",
+    "48": "assets/images/icons/pagifex-icon-48.png",
+    "128": "assets/images/icons/pagifex-icon-128.png"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  }
+}
